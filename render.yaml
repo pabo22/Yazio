@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: yazio-foto-connector
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: yazio-foto-connector
+    buildCommand: npm run setup
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: YAZIO_USERNAME
+        sync: false
+      - key: YAZIO_PASSWORD
+        sync: false
+      - key: MCP_SECRET
+        generateValue: true
+      - key: ZEITZONE
+        value: Europe/Berlin

@@ -1,0 +1,22 @@
+{
+  "name": "yazio-foto-connector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remote-MCP-Server für die Claude-App: Nährwerte aus Essensfotos automatisch in YAZIO eintragen (nutzt yazio-mcp, inoffiziell)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "setup": "npm install && node scripts/setup.js",
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test test/mahlzeit.test.js"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "yazio-mcp": "0.0.27",
+    "zod": "4.6.7"
+  },
+  "license": "MIT"
+}
